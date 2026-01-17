@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anakin | Luxury Dark Edition</title>
+    <!-- Fuentes: Playfair Display (Elegancia) y Montserrat (Modernidad) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES DE DISEÑO LUJO OSCURO --- */
+        :root {
+            --bg-color: #050505;       /* Negro profundo, no puro */
+            --bg-secondary: #0f0f0f;  /* Gris muy oscuro para tarjetas/footer */
+            --text-main: #f5f5f5;      /* Blanco hueso */
+            --text-secondary: #a0a0a0; /* Gris plata */
+            --accent-gold: #c5a059;    /* Dorado elegante para detalles */
+            --border-color: #2a2a2a;   /* Bordes sutiles */
+            --font-main: 'Montserrat', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        /* --- RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- HEADER / NAV --- */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.5rem 0;
+            transition: padding 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+        
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 3rem;
+        }
+
+        nav a {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            font-weight: 400;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 1.2rem;
+            font-family: var(--font-main);
+            letter-spacing: 5px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- PROJECTS SECTION --- */
+        .projects-section {
+            padding: 2rem 2rem 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .section-title h2 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .section-subtitle {
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .filters {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            padding: 0.6rem 1.5rem;
+            font-family: var(--font-main);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .filter-btn.active {
+            background: rgba(197, 160, 89, 0.05);
+        }
+
+        /* Grid de Proyectos */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .project-card {
+            cursor: pointer;
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            background: transparent;
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
+        .card-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 450px; /* Más alargado para elegancia */
+            object-fit: cover;
+            filter: grayscale(20%); /* Efecto sutil B&W */
+            transition: transform 0.7s ease, filter 0.7s ease;
+        }
+
+        .project-card:hover .card-image {
+            transform: scale(1.03);
+            filter: grayscale(0%);
+        }
+
+        .card-info {
+            text-align: center; /* Centrado para estilo editorial */
+        }
+
+        .card-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .card-title {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .card-location {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .card-price {
+            display: block;
+            margin-top: 1rem;
+            font-weight: 300;
+            font-size: 1rem;
+            color: var(--text-main);
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+            display: inline-block;
+            width: 60%;
+        }
+
+        /* --- CONTACT/CTA SECTION --- */
+        .cta-section {
+            background-color: var(--bg-secondary);
+            padding: 6rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .cta-content h2 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            margin-top: 3rem;
+            background: transparent;
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            padding: 1.2rem 4rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            font-weight: 500;
+            transition: all 0.4s ease;
+        }
+
+        .cta-btn:hover {
+            background: var(--accent-gold);
+            color: var(--bg-color);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #000000;
+            color: #555;
+            padding: 5rem 2rem 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h4 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-col a {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent-gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #111;
+            font-size: 0.75rem;
+            color: #444;
+        }
+
+        /* --- COOKIE BANNER (Dark Mode) --- */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #111;
+            border-top: 1px solid var(--border-color);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2000;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+
+        .cookie-banner.show {
+            transform: translateY(0);
+        }
+
+        .cookie-text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .cookie-btn {
+            background: transparent;
+            border: 1px solid var(--text-secondary);
+            padding: 0.5rem 1.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-left: 2rem;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+
+        .cookie-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        /* --- ANIMATION --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-container nav { display: none; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+            .section-header { flex-direction: column; align-items: flex-start; }
+            .filters { width: 100%; overflow-x: auto; padding-bottom: 1rem; }
+            .card-image { height: 350px; }
+            .cookie-banner { flex-direction: column; gap: 1rem; text-align: center; }
+            .cookie-btn { margin-left: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="nav-container">
+            <a href="#" class="logo">ANAKIN <span>.</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#">Proyectos</a></li>
+                    <li><a href="#">Diseño</a></li>
+                    <li><a href="#">Estudio</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero">
+            <h1>
+                <span>Arquitectura de Vanguardia</span>
+                El Arte de Vivir
+            </h1>
+            <p>Creamos espacios exclusivos donde la oscuridad se encuentra con la luz. Diseño arquitectónico para quienes buscan lo extraordinario.</p>
+        </section>
+
+        <!-- Sección de Proyectos -->
+        <section class="projects-section" id="proyectos">
+            
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Portafolio Exclusivo</h2>
+                    <span class="section-subtitle">Venta & Diseño Personalizado</span>
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Ver Todo</button>
+                    <button class="filter-btn" data-filter="venta">En Venta</button>
+                    <button class="filter-btn" data-filter="diseno">Diseños</button>
+                </div>
+            </div>
+
+            <div class="projects-grid">
+                
+                <!-- Proyecto 1 (Venta) -->
+                <article class="project-card" data-category="venta">
+                    <div class="card-image-wrapper">
+                        <img src="https://picsum.photos/seed/dark1/600/900" alt="Residencia Nocturna" class="card-image">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-tag">Venta Exclusiva</span>
+                        <h3 class="card-title">Villa Oscura</h3>
+                        <p class="card-location">Marbella, España</p>
+                        <span class="card-price">€ 12,500,000</span>
+                    </div>
+                </article>
+
+                <!-- Proyecto 2 (Diseño) -->
+                <article class="project-card" data-category="diseno">
+                    <div class="card-image-wrapper">
+                        <img src="https://picsum.photos/seed/dark2/600/900" alt="Torre Obsidiana" class="card-image">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-tag">Modelo Arquitectónico</span>
+                        <h3 class="card-title">Torre Obsidiana</h3>
+                        <p class="card-location">Dubái, EAU</p>
+                        <span class="card-price">Plan de Construcción</span>
+                    </div>
+                </article>
+
+                <!-- Proyecto 3 (Venta) -->
+                <article class="project-card" data-category="venta">
+                    <div class="card-image-wrapper">
+                        <img src="https://picsum.photos/seed/dark3/600/900" alt="Penthouse Eclipse" class="card-image">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-tag">Venta Exclusiva</span>
+                        <h3 class="card-title">Penthouse Eclipse</h3>
+                        <p class="card-location">Nueva York, USA</p>
+                        <span class="card-price">$ 8,900,000</span>
+                    </div>
+                </article>
+
+                <!-- Proyecto 4 (Diseño) -->
+                <article class="project-card" data-category="diseno">
+                    <div class="card-image-wrapper">
+                        <img src="https://picsum.photos/seed/dark4/600/900" alt="Casa Zenith" class="card-image">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-tag">Concepto</span>
+                        <h3 class="card-title">Anakin Zenith</h3>
+                        <p class="card-location">Ciudad de México</p>
+                        <span class="card-price">Proyecto Personalizado</span>
+                    </div>
+                </article>
+
+                <!-- Proyecto 5 (Venta) -->
+                <article class="project-card" data-category="venta">
+                    <div class="card-image-wrapper">
+                        <img src="https://picsum.photos/seed/dark5/600/900" alt="Mansión Onyx" class="card-image">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-tag">Venta Exclusiva</span>
+                        <h3 class="card-title">Mansión Onyx</h3>
+                        <p class="card-location">Los Ángeles, USA</p>
+                        <span class="card-price">$ 15,000,000</span>
+                    </div>
+                </article>
+
+                <!-- Proyecto 6 (Diseño) -->
+                <article class="project-card" data-category="diseno">
+                    <div class="card-image-wrapper">
+                        <img src="https://picsum.photos/seed/dark6/600/900" alt="Refugio Ártico" class="card-image">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-tag">Interiorismo</span>
+                        <h3 class="card-title">Refugio Ártico</h3>
+                        <p class="card-location">Noruega</p>
+                        <span class="card-price">Diseño de Interiores</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Construyamos tu Legado</h2>
+                <p style="color: #888; max-width: 500px; margin: 0 auto;">Desde los cimientos hasta el último detalle, Anakin transforma tu visión en una obra maestra arquitectónica.</p>
+                <button class="cta-btn" onclick="openContact()">Solicitar Consulta</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>ANAKIN</h4>
+                <ul>
+                    <li><a href="#">Filosofía</a></li>
+                    <li><a href="#">Equipo</a></li>
+                    <li><a href="#">Premios</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Servicios</h4>
+                <ul>
+                    <li><a href="#">Bienes Raíces</a></li>
+                    <li><a href="#">Arquitectura</a></li>
+                    <li><a href="#">Diseño Interior</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="#">hola@anakin.com</a></li>
+                    <li><a href="#">+34 912 345 678</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 Anakin Architecture. Todos los derechos reservados. Dark Edition.
+        </div>
+    </footer>
+
+    <!-- Cookie Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-text">
+            Utilizamos cookies para asegurar la mejor experiencia en nuestra plataforma de lujo.
+        </div>
+        <button class="cookie-btn" onclick="acceptCookies()">Aceptar</button>
+    </div>
+
+    <!-- JS -->
+    <script>
+        // Efecto Header al hacer scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Lógica de Filtros
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.classList.remove('hidden');
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.classList.add('hidden');
+                        }, 400);
+                    }
+                });
+            });
+        });
+
+        // Cookies
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('cookieBanner').classList.add('show');
+            }, 1500);
+        });
+
+        function acceptCookies() {
+            document.getElementById('cookieBanner').classList.remove('show');
+        }
+
+        function openContact() {
+            alert("Bienvenido al mundo Anakin. Un asesor se pondrá en contacto contigo.");
+        }
+    </script>
+</body>
+</html>
